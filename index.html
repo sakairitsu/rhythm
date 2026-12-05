@@ -60,36 +60,37 @@ if (/[?&]theme=pink\b/.test(location.search)) document.documentElement.dataset.t
 }
 /* ---------- 시안 : 핑크 그레이 톤 (?theme=pink) ---------- */
 :root[data-theme="pink"]{
-  --c-page:    #fff0f4;   /* 페이지 바탕 : 아주 연한 핑크 */
-  --c-page-2:  #ffe4ec;
-  --c-paper:   #fffdfe;   /* 플레이어 · 테이프 · 팝업 : 화이트에 가깝게 */
-  --c-paper-2: #fdf5f8;
-  --c-paper-3: #f6e6ec;
-  --c-ink:     #1d191b;   /* 선 · 글자는 진하게 (대비 유지) */
-  --c-ink-2:   #5a4f54;
-  --c-ink-3:   #a8999f;
-  --c-band-a:  #ff9cbe;   /* 테이프 라벨 띠 */
-  --c-band-b:  #ffc4d6;
-  --c-band-c:  #f7769f;
-  --c-band-d:  #ffd9e5;
-  --c-pocket:  #fbeef2;
-  --c-lyric-tr:#ff8db2;
-  --c-accent:  #f0437c;   /* 선명한 핑크 */
+  --c-page:    #fff8f6;   /* 페이지 바탕 : 아주 연한 살몬 핑크 */
+  --c-page-2:  #fff0ec;
+  --c-paper:   #fffdfc;   /* 플레이어 · 테이프 · 팝업 : 화이트에 가깝게 */
+  --c-paper-2: #fdf6f4;
+  --c-paper-3: #f8eeeb;
+  --c-ink:     #1f1a19;   /* 선 · 글자는 진하게 (대비 유지) */
+  --c-ink-2:   #5c504d;
+  --c-ink-3:   #aa9a96;
+  --c-band-a:  #ffcdc5;   /* 테이프 라벨 띠 : 살몬 핑크 톤 */
+  --c-band-b:  #ffe2dc;
+  --c-band-c:  #ffbcb3;
+  --c-band-d:  #ffefea;
+  --c-pocket:  #fdf5f3;
+  --c-lyric-tr:#ffc6bd;
+  --c-accent:  #fba69d;   /* 포인트 : 살몬 핑크 */
   --c-dot:     #ffffff;   /* 배경 하프톤 점 : 화이트 */
   --dot-alpha: .85;
-  --c-on-dark: #ff5a91;
-  --c-dot-3d:  #f0437c;   /* 3D 명암 점 : 핑크 */
-  --dot-3d-k:  .9;
+  --c-on-dark: #ffb7ae;
+  --c-dot-3d:  #fdb3aa;   /* 3D 명암 점 : 연한 살몬 핑크 */
+  --dot-3d-k:  .85;
   --grain:     .015;
-  --c-grid:    color-mix(in srgb, #f0437c 9%, transparent);
+  --c-grid:    color-mix(in srgb, #fba69d 10%, transparent);
 }
 :root[data-theme="pink"] .wordmark .w-q{-webkit-text-stroke-color:var(--c-accent)}
 :root[data-theme="pink"] .zone-label em{color:var(--c-accent)}
-:root[data-theme="pink"] .mon-cur{color:#ffd3e1}
+:root[data-theme="pink"] .mon-cur{color:#ffe9e4}
 :root[data-theme="pink"] .tag.hot .tag-node,:root[data-theme="pink"] .tag.loaded .tag-node{background:var(--c-accent);border-color:var(--c-accent)}
 :root[data-theme="pink"] .top,:root[data-theme="pink"] .bottom{border-color:var(--c-accent)}
-:root[data-theme="pink"] .wordmark .l2 .w-en{background:var(--c-accent);border-color:var(--c-accent)}
-:root[data-theme="pink"] .np-list li.on{background:var(--c-accent);color:#fff}
+:root[data-theme="pink"] .wordmark .l2 .w-en{background:var(--c-accent);border-color:var(--c-accent);color:var(--c-ink)}
+:root[data-theme="pink"] .np-list li.on{background:var(--c-accent);color:var(--c-ink)}
+:root[data-theme="pink"] .np-list li.on span,:root[data-theme="pink"] .np-list li.on em{color:var(--c-ink)}
 :root[data-theme="pink"] .np-ctrl button.main{background:var(--c-accent);border-color:var(--c-ink)}
 
 *{box-sizing:border-box;margin:0;padding:0}
