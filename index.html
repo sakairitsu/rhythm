@@ -246,7 +246,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .np-list{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--c-line)}
 .np-list li{display:flex;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--c-line);font-size:12px;cursor:pointer;transition:background .15s}
 .np-list li span{font-size:10px;color:var(--c-ink-3);font-weight:700}
-.np-list li b{flex:1;font-weight:700;letter-spacing:.02em}
+.np-list li b{flex:1;min-width:0;font-weight:700;letter-spacing:.02em}
+.np-list li b small{margin-left:8px;font-size:10px;font-weight:500;color:var(--c-ink-3);letter-spacing:.06em}
+.np-list li.on b small{color:inherit;opacity:.7}
 .np-list li em{font-style:normal;font-size:10px;color:var(--c-ink-3)}
 .np-list li.on{background:var(--c-ink);color:var(--c-paper)}
 .np-list li.on span,.np-list li.on em{color:var(--c-paper)}
@@ -605,11 +607,33 @@ const TAPES = [
   { id:'C', name:'RITSU PLAYLIST', side:'SIDE B', len:'C-90', pattern:'checker', band:cssVar('--c-band-c')||'#bdbdbd',
     root:196.00, scale:[0,2,3,5,7,9,10,12], bpm:96, wave:'triangle',
     style:'bass', bass:82.41,   // E2
-    tracks:['Root Note','Walking Line','Thumb & Ink','Ghost Note'] },
+    tracks:[   // 노래는 아직 없음 → 내장 신스로 대신 재생, 가사 자리에 설명
+      { artist:'Radiohead', title:'Weird Fishes/Arpeggi',
+        note:'깊게 깔리는 베이스와 몽환적인 아르페지오. 月とナイフ의 밤 사운드와 닮은 곡이라 작업할 때 자주 틀어둔다.' },
+      { artist:'Thundercat', title:'Them Changes',
+        note:'베이시스트라면 피해 갈 수 없는 곡. 몰래 카피 연습 중이지만 물어보면 그냥 듣는 거야라고 둘러댄다.' },
+      { artist:'凛として時雨', title:'鮮やかな殺人',
+        note:'날카롭고 신경질적인 에너지. 짜증 나는 날 이어폰 볼륨을 끝까지 올리고 듣는 곡.' },
+      { artist:'NUMBER GIRL', title:'透明少女',
+        note:'오쿠타마 시절, 알바 끝나고 돌아오는 막차 안에서 수없이 들었던 곡. 베이스를 꿈꾸게 만든 출발점.' },
+      { artist:'サカナクション', title:'夜の踊り子',
+        note:'신스와 밴드 사운드의 균형이 좋아서 신곡 편곡 참고용으로 플레이리스트에 고정되어 있다.' },
+    ] },
   { id:'D', name:'MIYU PLAYLIST',  side:'SIDE B', len:'C-60', pattern:'lines',   band:cssVar('--c-band-d')||'#b4b4b4',
     root:246.94, scale:[0,2,4,7,9,12,14,16], bpm:84, wave:'sine',
     style:'bass', bass:73.42,   // D2
-    tracks:['Deep Carbon','Octave Drift','Slow Pluck','Last Groove'] },
+    tracks:[
+      { artist:'宇多田ヒカル', title:'First Love',
+        note:'혼자 있던 넓은 집에서 어릴 때부터 반복해서 듣던 곡. 지금은 듣다 보면 리츠 얼굴이 먼저 떠오른다.' },
+      { artist:'Aimer', title:'カタオモイ',
+        note:'짝사랑하던 시절 몰래 들으며 울었던 곡. 리츠에게는 비밀.' },
+      { artist:'Cocteau Twins', title:'Heaven or Las Vegas',
+        note:'가사보다 소리의 질감이 좋아서 캔버스 앞에서 배경음으로 튼다. 색이 번지는 느낌이 든다.' },
+      { artist:'ヨルシカ', title:'ただ君に晴れ',
+        note:'여름의 끝, 잃어버릴 것 같은 불안. 재킷 일러스트 스케치할 때 감정 잡는 용도.' },
+      { artist:'Mazzy Star', title:'Fade Into You',
+        note:'비 오는 날 쿠로를 무릎에 올려두고 듣는 곡. 리츠 품에 안겨 잠들 때의 온도와 비슷하다.' },
+    ] },
 ];
 const fmt = s => { s = Math.max(0, Math.floor(s)); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); };
 
@@ -849,7 +873,9 @@ const Song = {
 const hasList  = tp => !!(tp && tp.list && tp.list.length);
 const usesSong = tp => hasList(tp) && tp.list.some(x => !Song.failed.has(x.url));
 const curSong  = tp => tp.list[tp.tr || 0];
-const tapeDur  = tp => usesSong(tp) ? (Song.durs[curSong(tp).url] || 0) : TRACK_LEN * 4;   // 곡 테이프는 현재 곡 길이
+const nTr      = tp => tp.tracks.length;                                                   // 신스 테이프 트랙 수
+const trName   = x => typeof x === 'string' ? x : x.title;
+const tapeDur  = tp => usesSong(tp) ? (Song.durs[curSong(tp).url] || 0) : TRACK_LEN * nTr(tp);   // 곡 테이프는 현재 곡 길이
 const dispFrac = tp => usesSong(tp) ? tp.frac : tp.progress;                              // 표시용 진행률
 const syncProg = tp => { tp.progress = clamp((tp.tr + tp.frac) / tp.list.length, 0, 1); }; // 릴 감김 = 테이프 전체
 const nextPlayable = (tp, from) => { for (let i = from; i < tp.list.length; i++) if (!Song.failed.has(tp.list[i].url)) return i; return -1; };
@@ -915,12 +941,16 @@ const Lyrics = {
     return out.length ? out : null;
   },
 };
+const noteLines = n => n.split(/(?<=[.!?。])\s+/).filter(Boolean);       // 설명 → 문장 단위
 const mon = { el:$('#mon'), cur:$('#monCur'), tr:$('#monTr'), nxt:$('#monNxt'), tag:$('#monTag'), time:$('#monTime'), bar:$('#monBar'), sig:'', line:'' };
 function monState(){
   if (!loaded) return { tag:'LYRICS', cur:'INSERT TAPE', tr:'', nxt:'테이프를 넣으세요', key:'empty' };
   if (!usesSong(loaded)){
-    const tr = curTrack();
-    return { tag:`TAPE ${loaded.id} · INST`, cur:loaded.tracks[tr], nxt:'INSTRUMENTAL · NO LYRICS', key:'inst' + tr };
+    const tr = curTrack(), x = loaded.tracks[tr], tag = `TAPE ${loaded.id} · ${String(tr + 1).padStart(2,'0')} · ${x.artist || 'INST'}`;
+    if (!x.note) return { tag:`TAPE ${loaded.id} · INST`, cur:trName(x), nxt:'INSTRUMENTAL · NO LYRICS', key:'inst' + tr };
+    const ss = noteLines(x.note), pos = clamp(loaded.progress * nTr(loaded) - tr, 0, .999);
+    const i = Math.floor(pos * ss.length);                                  // 트랙 길이에 맞춰 한 문장씩
+    return { tag, cur:x.title, tr:ss[i], nxt:ss[i + 1] || '♪', key:'note' + tr + ':' + i };
   }
   const song = curSong(loaded), L = Lyrics.get(song), tr = loaded.tr;
   const tag = `TAPE ${loaded.id} · ${String(tr + 1).padStart(2,'0')}`;
@@ -1307,7 +1337,7 @@ let loaded = null, playing = false, paused = false, T = 0, beatPh = 0, hubBoost 
 let hover = null, overDeck = false, soundLvl = 0, pendingPlay = false;
 const ptr = { x:0, y:0, nx:0, ny:0, vx:0, vy:0, tape:null, sx:0, sy:0, moved:false };
 const tags = $$('.tag');
-const curTrack = () => !loaded ? 0 : usesSong(loaded) ? loaded.tr : Math.min(3, Math.floor(loaded.progress * 4));
+const curTrack = () => !loaded ? 0 : usesSong(loaded) ? loaded.tr : Math.min(nTr(loaded) - 1, Math.floor(loaded.progress * nTr(loaded)));
 
 function refreshUI(){
   tags.forEach((el, i) => el.classList.toggle('loaded', !!loaded && loaded.i === i));
@@ -1320,7 +1350,7 @@ function lcdState(){
     state: !loaded ? '— EMPTY' : !docked ? '… LOADING' : playing ? '▶ PLAY' : paused ? 'II PAUSE' : '■ STOP',
     time: fmt(p * (loaded ? tapeDur(loaded) : 0)),
     title: loaded ? `TAPE ${loaded.id} · ${loaded.name}` : 'NO TAPE',
-    sub: !loaded ? 'SELECT A TAPE TO BEGIN' : usesSong(loaded) ? `${String(tr + 1).padStart(2,'0')} ${curSong(loaded).title}` : `${String(tr + 1).padStart(2,'0')} ${loaded.tracks[tr].toUpperCase()}`,
+    sub: !loaded ? 'SELECT A TAPE TO BEGIN' : usesSong(loaded) ? `${String(tr + 1).padStart(2,'0')} ${curSong(loaded).title}` : `${String(tr + 1).padStart(2,'0')} ${trName(loaded.tracks[tr]).toUpperCase()}`,
     prog: p, vuL: Math.round(clamp(vu[0],0,1) * 16), vuR: Math.round(clamp(vu[1],0,1) * 16),
   };
 }
@@ -1404,9 +1434,9 @@ function seekTrack(k){
     if (playing) startSong(tp); else Song.load(curSong(tp).url);
     Audio.sfx('btn'); return;
   }
-  k = clamp(k, 0, 3);
+  k = clamp(k, 0, nTr(loaded) - 1);
   const before = loaded.progress;
-  loaded.progress = k / 4 + .0005;
+  loaded.progress = k / nTr(loaded) + .0005;
   hubBoost = (loaded.progress > before ? 1 : -1) * 34;
   Audio.sfx('btn');
 }
@@ -1454,13 +1484,13 @@ function popHTML(kind){
     <div class="pop-body">
       <div class="np-top">
         <div class="np-reels" data-np="reels"><i></i><i></i></div>
-        <div class="np-info"><div class="np-letter">TAPE ${t.id} · ${usesSong(t) ? t.name : t.side + ' · ' + t.len}</div><div class="np-name" data-np="name">${usesSong(t) ? curSong(t).title : t.name}</div>
+        <div class="np-info"><div class="np-letter">TAPE ${t.id} · ${t.name}</div><div class="np-name" data-np="name">${usesSong(t) ? curSong(t).title : trName(t.tracks[curTrack()])}</div>
         <div class="np-time"><span data-np="time">00:00</span> / <span data-np="total">--:--</span></div></div>
       </div>
       <div class="np-bar" data-np="seek"><i data-np="bar"></i></div>
       <ol class="np-list">${usesSong(t)
         ? t.list.map((x,k) => `<li data-k="${k}"><span>${String(k+1).padStart(2,'0')}</span><b>${x.title}</b><em data-np-dur="${k}">--:--</em></li>`).join('')
-        : t.tracks.map((n,k) => `<li data-k="${k}"><span>${String(k+1).padStart(2,'0')}</span><b>${n}</b><em>${fmt(TRACK_LEN)}</em></li>`).join('')}</ol>
+        : t.tracks.map((n,k) => `<li data-k="${k}"><span>${String(k+1).padStart(2,'0')}</span><b>${trName(n)}${n.artist ? `<small>${n.artist}</small>` : ''}</b><em>${fmt(TRACK_LEN)}</em></li>`).join('')}</ol>
       <div class="np-ctrl"><button data-np-act="prev" aria-label="previous">${svgI(PREV)}</button><button class="main" data-np-act="toggle" aria-label="play/pause"><svg viewBox="0 0 18 18"><path data-np="ico" d="${playing ? ICONS.pause : ICONS.play}"/></svg></button><button data-np-act="next" aria-label="next">${svgI(NEXT)}</button></div>
     </div>`;
   }
@@ -1490,7 +1520,7 @@ function openPop(kind){
       const act = a.dataset.npAct;
       if (act === 'toggle') play();
       if (act === 'prev' && loaded){                                        // 3초 이상 재생됐으면 처음으로, 아니면 이전 곡
-        const tr = curTrack(), pos = usesSong(loaded) ? loaded.frac * tapeDur(loaded) : (loaded.progress * 4 - tr) * TRACK_LEN;
+        const tr = curTrack(), pos = usesSong(loaded) ? loaded.frac * tapeDur(loaded) : (loaded.progress * nTr(loaded) - tr) * TRACK_LEN;
         seekTrack(pos > 3 ? tr : tr - 1);
       }
       if (act === 'next' && loaded) seekTrack(curTrack() + 1);
@@ -1540,6 +1570,7 @@ function npTick(){
   if (sig === npSig) return; npSig = sig;
   $('[data-np="time"]', popEl).textContent = fmt(p * dur);
   $('[data-np="total"]', popEl).textContent = dur ? fmt(dur) : '--:--';
+  if (!usesSong(loaded)) $('[data-np="name"]', popEl).textContent = trName(loaded.tracks[tr]);
   if (usesSong(loaded)){
     $('[data-np="name"]', popEl).textContent = curSong(loaded).title;
     $$('[data-np-dur]', popEl).forEach(em => { const d = Song.durs[loaded.list[+em.dataset.npDur].url]; em.textContent = d ? fmt(d) : '--:--'; });
@@ -1843,7 +1874,7 @@ function tick(now){
       if (d && Song.url === u && !Song.el.seeking){ loaded.frac = clamp(Song.time() / d, 0, 1); syncProg(loaded); }
     }
     else {
-      loaded.progress += dt / (TRACK_LEN * 4);
+      loaded.progress += dt / (TRACK_LEN * nTr(loaded));
       if (loaded.progress >= 1){ loaded.progress = 1; stop(); }
     }
   }
