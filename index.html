@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&text=%E3%83%AA%E3%82%BA%E3%83%A0%EF%BC%9F%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%83%E3%82%AF%EF%BC%81&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
-<script>/* 색 시안 : ?theme=pink → 핑크 그레이 톤 */
-if (/[?&]theme=pink\b/.test(location.search)) document.documentElement.dataset.theme = 'pink';</script>
+<script>/* 테마 : 기본 연한 살몬 핑크, ?theme=mono → 모노 */
+if (!/[?&]theme=mono\b/.test(location.search)) document.documentElement.dataset.theme = 'pink';   // 기본 : 핑크 (?theme=mono → 모노)</script>
 <style>
 /* 픽셀 폰트 Galmuri11 (한국어 · 일본어 · 한자) — SIL OFL, fonts/Galmuri-OFL.md
    굵기 범위를 지정해 굵은 글씨에서도 가짜 볼드 없이 픽셀 그대로 표시 */
@@ -58,7 +58,7 @@ if (/[?&]theme=pink\b/.test(location.search)) document.documentElement.dataset.t
   --speed:     1;         /* 배경 움직임 속도 배율 (0 = 정지) */
   --edge: 8px;
 }
-/* ---------- 시안 : 핑크 그레이 톤 (?theme=pink) ---------- */
+/* ---------- 테마 : 연한 살몬 핑크 (기본) ---------- */
 :root[data-theme="pink"]{
   --c-page:    #fff8f6;   /* 페이지 바탕 : 아주 연한 살몬 핑크 */
   --c-page-2:  #fff0ec;
@@ -170,7 +170,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tag-node{width:10px;height:10px;flex:none;border:1.5px solid var(--c-ink);background:var(--c-paper);transition:background .2s}
 .tag.hot .tag-node,.tag.loaded .tag-node{background:var(--c-ink)}
 .tag.loaded small::after{content:" · IN DECK";color:var(--c-ink);font-weight:800}
-.tag[data-i="0"]{right:0;top:9%}
+.tag[data-i="0"]{left:0;top:17%;flex-direction:row-reverse;text-align:right}
 .tag[data-i="1"]{right:0;top:57%}
 .tag[data-i="2"]{left:0;top:44%;flex-direction:row-reverse;text-align:right}
 .tag[data-i="3"]{right:0;top:83%}
@@ -596,6 +596,7 @@ const TAPES = [
       { title:'秘密の檻', url:SONGS + '%E7%A7%98%E5%AF%86%E3%81%AE%E6%AA%BB.mp3' },
       { title:'棘の律',   url:SONGS + '%E6%A3%98%E3%81%AE%E5%BE%8B.mp3' },
       { title:'共犯',     url:SONGS + '%E5%85%B1%E7%8A%AF.mp3' },
+      { title:'紙飛行機', url:SONGS + '%E7%B4%99%E9%A3%9B%E8%A1%8C%E6%A9%9F.mp3' },
     ] },
   { id:'C', name:'MONO RIVER',     side:'SIDE B', len:'C-90', pattern:'checker', band:cssVar('--c-band-c')||'#bdbdbd',
     root:196.00, scale:[0,2,3,5,7,9,10,12], bpm:96, wave:'triangle',
