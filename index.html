@@ -444,10 +444,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="anchor" data-i="1"></div>
       <div class="anchor" data-i="2"></div>
       <div class="anchor" data-i="3"></div>
-      <div class="tag" data-i="0"><span class="tag-node"></span><span><b>TAPE_A</b><small>MORNING STATIC</small></span></div>
-      <div class="tag" data-i="1"><span class="tag-node"></span><span><b>TAPE_B</b><small>NIGHT GRAIN</small></span></div>
-      <div class="tag" data-i="2"><span class="tag-node"></span><span><b>TAPE_C</b><small>MONO RIVER</small></span></div>
-      <div class="tag" data-i="3"><span class="tag-node"></span><span><b>TAPE_D</b><small>SOFT CARBON</small></span></div>
+      <div class="tag" data-i="0"><span class="tag-node"></span><span><b>TAPE_A</b><small>RHYTHM</small></span></div>
+      <div class="tag" data-i="1"><span class="tag-node"></span><span><b>TAPE_B</b><small>RITSU&amp;MIYU</small></span></div>
+      <div class="tag" data-i="2"><span class="tag-node"></span><span><b>TAPE_C</b><small>RITSU PLAYLIST</small></span></div>
+      <div class="tag" data-i="3"><span class="tag-node"></span><span><b>TAPE_D</b><small>MIYU PLAYLIST</small></span></div>
       <div class="zone-hint"><span class="en">DRAG / TAP</span><span class="k">탭하거나 끌어서 넣기</span></div>
     </section>
   </main>
@@ -581,7 +581,7 @@ const TRACK_LEN = 40;   // 내장 신스 트랙 길이 (sec)
 const VOLUME = 0.45;    // 내장 신스 볼륨 (0 ~ 1)
 const SFX_VOLUME = 0.4;  // 효과음 볼륨 (0 ~ 1)
 const TAPES = [
-  { id:'A', name:'MORNING STATIC', side:'SIDE A', len:'C-60', pattern:'hatch',   band:cssVar('--c-band-a')||'#d0d0d0',
+  { id:'A', name:'RHYTHM',         side:'SIDE A', len:'C-60', pattern:'hatch',   band:cssVar('--c-band-a')||'#d0d0d0',
     root:220.00, scale:[0,2,4,7,9,12,14,16], bpm:84, wave:'triangle',
     tracks:['Paper Light','Dot Gain','Soft Register','Low Fade'],
     list:[
@@ -589,7 +589,7 @@ const TAPES = [
       { title:'不器用なノイズ',      url:SONGS + '%E4%B8%8D%E5%99%A8%E7%94%A8%E3%81%AA%E3%83%8E%E3%82%A4%E3%82%BA.mp3' },
       { title:'僕が印をつけたもの',   url:SONGS + '%E5%83%95%E3%81%8C%E5%8D%B0%E3%82%92%E3%81%A4%E3%81%91%E3%81%9F%E3%82%82%E3%81%AE.mp3' },
     ] },
-  { id:'B', name:'NIGHT GRAIN',    side:'SIDE A', len:'C-46', pattern:'dots',    band:cssVar('--c-band-b')||'#a9a9a9',
+  { id:'B', name:'RITSU&MIYU',     side:'SIDE A', len:'C-46', pattern:'dots',    band:cssVar('--c-band-b')||'#a9a9a9',
     root:174.61, scale:[0,3,5,7,10,12,15,17], bpm:72, wave:'sine',
     tracks:['Grain Theory','45° Screen','Ink Trap','After Hours'],
     list:[
@@ -598,11 +598,11 @@ const TAPES = [
       { title:'共犯',     url:SONGS + '%E5%85%B1%E7%8A%AF.mp3' },
       { title:'紙飛行機', url:SONGS + '%E7%B4%99%E9%A3%9B%E8%A1%8C%E6%A9%9F.mp3' },
     ] },
-  { id:'C', name:'MONO RIVER',     side:'SIDE B', len:'C-90', pattern:'checker', band:cssVar('--c-band-c')||'#bdbdbd',
+  { id:'C', name:'RITSU PLAYLIST', side:'SIDE B', len:'C-90', pattern:'checker', band:cssVar('--c-band-c')||'#bdbdbd',
     root:196.00, scale:[0,2,3,5,7,9,10,12], bpm:96, wave:'triangle',
     style:'bass', bass:82.41,   // E2
     tracks:['Root Note','Walking Line','Thumb & Ink','Ghost Note'] },
-  { id:'D', name:'SOFT CARBON',    side:'SIDE B', len:'C-60', pattern:'lines',   band:cssVar('--c-band-d')||'#b4b4b4',
+  { id:'D', name:'MIYU PLAYLIST',  side:'SIDE B', len:'C-60', pattern:'lines',   band:cssVar('--c-band-d')||'#b4b4b4',
     root:246.94, scale:[0,2,4,7,9,12,14,16], bpm:84, wave:'sine',
     style:'bass', bass:73.42,   // D2
     tracks:['Deep Carbon','Octave Drift','Slow Pluck','Last Groove'] },
